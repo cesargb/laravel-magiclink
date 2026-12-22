@@ -1,6 +1,8 @@
 name: tests postgres
 
 on:
+  workflow_dispatch:
+
   release:
     types: [published]
 
@@ -66,9 +68,8 @@ jobs:
           composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
 
       - name: Execute tests
-        run: composer test
+        run: vendor/bin/phpunit -c phpunit.postgres.xml
         env:
-          DB_CONNECTION: pgsql
           DB_HOST: localhost
           DB_PORT: 5432
           DB_DATABASE: testing

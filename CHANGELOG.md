@@ -9,6 +9,11 @@ For versions before 2.24.2, see the [GitHub releases](https://github.com/cesargb
 
 ## [Unreleased]
 
+### Fixed
+
+- On PostgreSQL, visiting a magic link whose id is not a valid UUID returned a `500` error. It
+  now returns the configured invalid-link response, same as on other databases.
+
 ## [2.29.0] - 2026-09-28
 
 `MagicLinkController` now prefers the `MagicLink` that `MagiclinkMiddleware` already validated

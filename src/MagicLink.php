@@ -225,7 +225,7 @@ class MagicLink extends Model
     {
         [$tokenId, $tokenSecret] = explode(':', "{$token}:");
 
-        if (empty($tokenSecret)) {
+        if (empty($tokenSecret) || ! Str::isUuid($tokenId)) {
             return null;
         }
 
@@ -257,7 +257,7 @@ class MagicLink extends Model
     {
         [$tokenId, $tokenSecret] = explode(':', "{$token}:");
 
-        if (empty($tokenSecret)) {
+        if (empty($tokenSecret) || ! Str::isUuid($tokenId)) {
             return null;
         }
 
