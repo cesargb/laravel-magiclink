@@ -57,6 +57,15 @@ class HttpTest extends TestCase
             ->assertSeeText('private content');
     }
 
+    public function test_malformed_id_returns_invalid_response()
+    {
+        $this->get('/magiclink/999:invalid-token')
+            ->assertStatus(403);
+
+        $this->head('/magiclink/999:invalid-token')
+            ->assertStatus(404);
+    }
+
     public function test_single_use_magiclink_works_exactly_once()
     {
         $magiclink = MagicLink::create(new ResponseAction(function () {

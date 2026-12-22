@@ -53,11 +53,11 @@ abstract class TestCase extends Orchestra
 
         $app['config']->set('database.connections.pgsql', [
             'driver' => 'pgsql',
-            'host' => '127.0.0.1',
-            'port' => '54320',
-            'username' => 'postgres',
-            'password' => 'mysecretpassword',
-            'database' => 'test',
+            'host' => getenv('DB_HOST') ?: '127.0.0.1',
+            'port' => getenv('DB_PORT') ?: '54320',
+            'username' => getenv('DB_USERNAME') ?: 'postgres',
+            'password' => getenv('DB_PASSWORD') ?: 'mysecretpassword',
+            'database' => getenv('DB_DATABASE') ?: 'test',
         ]);
 
         $app['config']->set('database.connections.mysql', [
