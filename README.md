@@ -39,7 +39,6 @@ offer secure content and even log in to the application.
 - [Customization](#customization)
 - [Rate limiting](#rate-limiting)
 - [Delete Expired MagicLinks](#delete-expired-magiclinks)
-- [Migrate actions](#migrate-actions)
 - [Testing](#testing)
 - [Contributing](#contributing)
 - [Changelog](CHANGELOG.md)
@@ -657,26 +656,6 @@ You can also enable automatic cleanup of expired MagicLinks every time a new one
 # .env
 
 MAGICLINK_DELETE_EXPIRED_WHEN_CREATED=true
-```
-
-## Migrate actions
-
-If you have magic links created with a version prior to 2.24.2 (see the
-[CHANGELOG](CHANGELOG.md#2242---2026-01-28)), their actions are stored in a legacy serialized
-format and need to be migrated.
-
-To migrate legacy serialized actions to the new format, run:
-
-```bash
-php artisan magiclink:migrate --dry-run
-```
-
-This command will simulate the migration and display the number of legacy MagicLinks found.
-
-If everything looks good, run the migration for real with:
-
-```bash
-php artisan magiclink:migrate
 ```
 
 ## Testing

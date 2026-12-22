@@ -14,7 +14,7 @@ class LegacyActionFormatException extends RuntimeException
     public static function detected($previous = null): LegacyActionFormatException
     {
         return new self(
-            'Legacy action format detected. Please run the migration command to update your magic links: php artisan magiclink:migrate',
+            'The action of this magic link is invalid or uses an unsupported legacy format. Please create a new magic link.',
             0,
             $previous
         );

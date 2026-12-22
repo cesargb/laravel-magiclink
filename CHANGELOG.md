@@ -9,10 +9,37 @@ For versions before 2.24.2, see the [GitHub releases](https://github.com/cesargb
 
 ## [Unreleased]
 
+## [2.29.1] - 2026-12-22
+
+### Security
+
+- **Insecure deserialization in `magiclink:migrate`** — [GHSA-7qf4-mg4m-26fp](https://github.com/cesargb/laravel-magiclink/security/advisories/GHSA-7qf4-mg4m-26fp) (Moderate).
+  The command only checked the outermost class of a legacy action before calling
+  `unserialize()`, so an attacker able to write to the `magic_links` table could have arbitrary
+  objects instantiated when an operator ran it. It also signed legacy rows whose origin cannot
+  be verified. The command has been removed. Affects versions 2.24.5 to 2.29.0. If you cannot
+  upgrade, do not run `magiclink:migrate`.
+
 ### Fixed
 
 - On PostgreSQL, visiting a magic link whose id is not a valid UUID returned a `500` error. It
   now returns the configured invalid-link response, same as on other databases.
+
+### Removed
+
+- The `magiclink:migrate` command. Remove it from your deployment scripts if you call it there.
+
+### Changed
+
+- The `LegacyActionFormatException` message no longer refers to the removed command.
+
+### Upgrade notes
+
+- Magic links created with version 2.24.1 or earlier can no longer be migrated: create them
+  again. Visiting one keeps returning `419`, as it has since 2.25.1. Links created with 2.24.2
+  or later are not affected.
+- To find legacy links, look for rows whose `action` starts with `O:` (or `Tzo` on PostgreSQL,
+  where it was base64-encoded).
 
 ## [2.29.0] - 2026-09-28
 
@@ -158,12 +185,9 @@ deprecated: it will be removed in 3.0, where every request will require
 
 ### Upgrade notes
 
-- If you have magic links created with version 2.24.1 or earlier, migrate them before
-  upgrading:
-  ```bash
-  php artisan magiclink:migrate --dry-run
-  php artisan magiclink:migrate
-  ```
+- Magic links created with version 2.24.1 or earlier no longer work and must be created again.
+  These notes originally recommended running `magiclink:migrate`; do not run it, see
+  [2.29.1](#2291---2026-12-22).
 
 ## [2.25.0] - 2026-02-04
 
@@ -211,13 +235,14 @@ deprecated: it will be removed in 3.0, where every request will require
   allowlisting, which could lead to remote code execution if an attacker could manipulate the
   `magic_links` table. Actions are now stored as HMAC-signed JSON, with class allowlisting
   restricted to `ActionAbstract` subclasses and framework classes. Legacy serialized data is
-  still read for backward compatibility (see [Migrate actions](README.md#migrate-actions)).
+  still read for backward compatibility (support was removed in 2.25.1).
 
 ### Removed
 
 - Dropped Laravel 10 support; added tests on PHP 8.5 (#137).
 
-[Unreleased]: https://github.com/cesargb/laravel-magiclink/compare/v2.29.0...HEAD
+[Unreleased]: https://github.com/cesargb/laravel-magiclink/compare/v2.29.1...HEAD
+[2.29.1]: https://github.com/cesargb/laravel-magiclink/compare/v2.29.0...v2.29.1
 [2.29.0]: https://github.com/cesargb/laravel-magiclink/compare/v2.28.1...v2.29.0
 [2.28.1]: https://github.com/cesargb/laravel-magiclink/compare/v2.28.0...v2.28.1
 [2.28.0]: https://github.com/cesargb/laravel-magiclink/compare/v2.27.1...v2.28.0
